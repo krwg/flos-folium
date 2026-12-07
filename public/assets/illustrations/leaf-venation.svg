@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 520" fill="none">
+  <rect width="400" height="520" fill="#F5F3EC"/>
+  <path d="M200 470 C200 470 80 340 80 220 C80 120 140 60 200 40 C260 60 320 120 320 220 C320 340 200 470 200 470 Z" stroke="#344C3B" stroke-width="1.5"/>
+  <path d="M200 50 V450" stroke="#344C3B" stroke-width="1.2"/>
+  <path d="M200 120 C160 140 130 170 110 210" stroke="#87957C" stroke-width="1"/>
+  <path d="M200 160 C165 185 145 220 130 260" stroke="#87957C" stroke-width="1"/>
+  <path d="M200 210 C170 235 155 275 145 320" stroke="#87957C" stroke-width="1"/>
+  <path d="M200 270 C175 295 165 335 160 375" stroke="#87957C" stroke-width="1"/>
+  <path d="M200 120 C240 140 270 170 290 210" stroke="#87957C" stroke-width="1"/>
+  <path d="M200 160 C235 185 255 220 270 260" stroke="#87957C" stroke-width="1"/>
+  <path d="M200 210 C230 235 245 275 255 320" stroke="#87957C" stroke-width="1"/>
+  <path d="M200 270 C225 295 235 335 240 375" stroke="#87957C" stroke-width="1"/>
+  <text x="28" y="500" fill="#929287" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="2">PLATE / LEAF VENATION</text>
+</svg>

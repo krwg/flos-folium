@@ -1,0 +1,124 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ivory: #f5f3ec;
+  --color-surface: #edeae1;
+  --color-paper: #ffffff;
+  --color-ink: #292d28;
+  --color-ink-muted: #77796f;
+  --color-ink-faint: #929287;
+  --color-forest: #344c3b;
+  --color-sage: #87957c;
+  --color-mist: #dce3d6;
+  --color-rule: #dcd9ce;
+  --color-rule-soft: #e5e2d9;
+
+  --font-display: 'Instrument Serif', 'Times New Roman', Times, serif;
+  --font-sans: 'Manrope', 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --radius-sm: 2px;
+  --radius-md: 4px;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    background: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  #root {
+    min-height: 100dvh;
+  }
+
+  img {
+    max-width: 100%;
+    display: block;
+  }
+
+  a {
+    color: inherit;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-forest);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--color-mist);
+    color: var(--color-ink);
+  }
+}
+
+@layer utilities {
+  .ff-container {
+    width: min(100% - 2.25rem, 90rem);
+    margin-inline: auto;
+  }
+
+  @media (min-width: 768px) {
+    .ff-container {
+      width: min(100% - 4.5rem, 90rem);
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .ff-container {
+      width: min(100% - 8rem, 90rem);
+    }
+  }
+
+  .ff-display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+  }
+
+  .ff-meta {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-ink-faint);
+  }
+
+  .ff-rule {
+    border: 0;
+    border-top: 1px solid var(--color-rule);
+  }
+}
