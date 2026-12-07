@@ -1,7 +1,15 @@
-import { useEffect } from 'react'
+import { usePageMeta } from './usePageMeta'
 
-export function useDocumentTitle(title: string) {
-  useEffect(() => {
-    document.title = title
-  }, [title])
+type DocumentTitleOptions = {
+  description?: string
+  path?: string
+  image?: string
+  type?: string
+}
+
+export function useDocumentTitle(
+  title: string,
+  options: DocumentTitleOptions = {},
+) {
+  usePageMeta({ title, ...options })
 }

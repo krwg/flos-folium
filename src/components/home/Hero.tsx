@@ -20,7 +20,7 @@ export function Hero() {
 
   return (
     <section className="border-b border-rule">
-      <Container className="grid gap-10 py-12 md:gap-14 md:py-16 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-end lg:py-20">
+      <Container className="grid gap-8 py-10 sm:gap-10 sm:py-12 md:gap-14 md:py-16 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-end lg:py-20">
         <div className="max-w-xl">
           <motion.div {...fade(0.05)} className="space-y-2">
             <p className="ff-meta">{t('home.eyebrow')}</p>
@@ -29,7 +29,7 @@ export function Hero() {
 
           <motion.h1
             {...fade(0.12)}
-            className="ff-display mt-8 text-[clamp(3rem,8vw,5.75rem)] text-ink"
+            className="ff-display mt-6 text-[clamp(2.5rem,11vw,5.75rem)] text-ink sm:mt-8"
           >
             <span className="block">{t('home.headlineLine1')}</span>
             <span className="block italic text-forest">
@@ -55,11 +55,13 @@ export function Hero() {
         <motion.figure {...fade(0.18)} className="min-w-0">
           <div className="overflow-hidden border border-rule bg-surface">
             <img
-              src={assetPath('images/reference/delosperma-echinatum-1.jpg')}
+              src={assetPath('images/reference/delosperma-echinatum-1.webp')}
               alt={t('home.heroAlt')}
               className="aspect-[8/5] w-full object-cover transition-transform duration-700 ease-out hover:scale-[1.015]"
-              width={1600}
-              height={1000}
+              width={1400}
+              height={875}
+              decoding="async"
+              fetchPriority="high"
             />
           </div>
           <figcaption className="mt-3 flex flex-wrap items-end justify-between gap-4">

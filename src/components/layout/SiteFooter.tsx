@@ -18,7 +18,7 @@ export function SiteFooter() {
 
   return (
     <footer className="mt-auto border-t border-rule bg-surface">
-      <Container className="grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
+      <Container className="grid gap-8 py-12 sm:gap-10 sm:py-14 md:grid-cols-[1.4fr_1fr_1fr]">
         <div className="space-y-4">
           <Wordmark size="sm" />
           <p className="max-w-sm text-sm text-ink-muted">{t('footer.tagline')}</p>

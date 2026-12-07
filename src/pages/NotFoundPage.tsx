@@ -5,7 +5,10 @@ import { useI18n } from '../lib/i18n'
 
 export function NotFoundPage() {
   const { t } = useI18n()
-  useDocumentTitle(`${t('notFound.title')} · Flos & Folium`)
+  useDocumentTitle(`${t('notFound.title')} · Flos & Folium`, {
+    description: t('notFound.body'),
+    path: '#/404',
+  })
 
   return (
     <Container className="py-24">

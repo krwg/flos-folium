@@ -5,7 +5,10 @@ import { useI18n } from '../lib/i18n'
 
 export function AboutPage() {
   const { t } = useI18n()
-  useDocumentTitle(`${t('about.title')} · Flos & Folium`)
+  useDocumentTitle(`${t('about.title')} · Flos & Folium`, {
+    description: t('about.lead'),
+    path: '#/about',
+  })
 
   const principles = [
     t('about.principle1'),

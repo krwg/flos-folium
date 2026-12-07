@@ -9,7 +9,7 @@ import { useI18n } from '../lib/i18n'
 
 export function JournalEntryPage() {
   const { slug = '' } = useParams()
-  const { t, localize } = useI18n()
+  const { t, localize, locale } = useI18n()
   const entry = getJournalEntryBySlug(slug)
   const specimen = entry?.specimenId
     ? getSpecimenById(entry.specimenId)
@@ -17,6 +17,10 @@ export function JournalEntryPage() {
 
   useDocumentTitle(
     entry ? `${localize(entry.title)} · Flos & Folium` : 'Flos & Folium',
+    {
+      description: entry ? localize(entry.excerpt) : undefined,
+      path: entry ? `#/journal/${entry.slug}` : '#/journal',
+    },
   )
 
   if (!entry) {
@@ -33,7 +37,7 @@ export function JournalEntryPage() {
       </Link>
 
       <article className="mx-auto mt-10 max-w-3xl">
-        <p className="ff-meta">{formatArchiveDate(entry.date)}</p>
+        <p className="ff-meta">{formatArchiveDate(entry.date, locale)}</p>
         <h1 className="ff-display mt-4 text-[clamp(2.4rem,6vw,4rem)] text-ink">
           {localize(entry.title)}
         </h1>

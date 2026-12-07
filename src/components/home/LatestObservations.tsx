@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { getLatestJournalEntries, getSpecimens } from '../../data/collection'
 import { assetPath } from '../../lib/assets'
+import { formatArchiveDate } from '../../lib/format'
 import { useI18n } from '../../lib/i18n'
 import { MetaLabel } from '../ui/MetaLabel'
 import { Container } from '../layout/Container'
@@ -12,7 +13,7 @@ function specimenLabel(specimenId?: string) {
 }
 
 export function LatestObservations() {
-  const { t, localize } = useI18n()
+  const { t, localize, locale } = useI18n()
   const entries = getLatestJournalEntries(3)
 
   if (entries.length === 0) {
@@ -63,7 +64,7 @@ export function LatestObservations() {
                 />
               </div>
             ) : null}
-            <p className="ff-meta">{featured.date.replaceAll('-', '.')}</p>
+            <p className="ff-meta">{formatArchiveDate(featured.date, locale)}</p>
             <h3 className="ff-display mt-3 text-3xl text-ink md:text-4xl">
               {localize(featured.title)}
             </h3>
@@ -93,7 +94,7 @@ export function LatestObservations() {
                   to={`/journal/${entry.slug}`}
                   className="block border-b border-rule py-6 no-underline transition-colors hover:bg-surface/40"
                 >
-                  <p className="ff-meta">{entry.date.replaceAll('-', '.')}</p>
+                  <p className="ff-meta">{formatArchiveDate(entry.date, locale)}</p>
                   <h3 className="ff-display mt-2 text-2xl text-ink">
                     {localize(entry.title)}
                   </h3>

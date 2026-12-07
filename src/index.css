@@ -86,8 +86,14 @@
 
 @layer utilities {
   .ff-container {
-    width: min(100% - 2.25rem, 90rem);
+    width: min(100% - 1.5rem, 90rem);
     margin-inline: auto;
+  }
+
+  @media (min-width: 480px) {
+    .ff-container {
+      width: min(100% - 2.25rem, 90rem);
+    }
   }
 
   @media (min-width: 768px) {

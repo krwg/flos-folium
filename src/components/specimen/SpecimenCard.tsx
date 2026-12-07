@@ -27,6 +27,9 @@ export function SpecimenCard({ specimen, featured = false }: SpecimenCardProps) 
             featured ? 'aspect-[5/4]' : 'aspect-[4/5]'
           }`}
           loading="lazy"
+          decoding="async"
+          width={featured ? 1200 : 800}
+          height={featured ? 960 : 1000}
         />
       </div>
       <div className="mt-4 space-y-2">

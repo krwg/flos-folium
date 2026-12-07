@@ -65,12 +65,37 @@ export function SizeChart({ heightCm, widthCm }: SizeChartProps) {
   const unit = t('specimen.cm')
 
   return (
-    <div className="border border-rule bg-paper p-6 md:p-8">
+    <div className="border border-rule bg-paper p-5 sm:p-6 md:p-8">
       <h3 className="ff-display text-2xl text-ink">{t('specimen.sizeChart')}</h3>
       <p className="mt-2 text-sm text-ink-muted">{t('specimen.sizeChartLead')}</p>
 
-      <div className="mt-6 overflow-x-auto">
-        <table className="w-full min-w-[30rem] border-collapse text-left">
+      <div className="mt-6 space-y-5 md:hidden">
+        {rows.map((row) => (
+          <div key={row.key} className="space-y-2">
+            <div className="flex items-baseline justify-between gap-3">
+              <p className="text-sm text-ink">{row.label}</p>
+              <p className="font-mono text-sm text-ink">
+                {row.range.min}–{row.range.max} {unit}
+              </p>
+            </div>
+            <ScaleBar range={row.range} scaleMax={scaleMax} />
+          </div>
+        ))}
+        <div className="relative h-5">
+          {ticks.map((tick) => (
+            <span
+              key={tick}
+              className="absolute top-0 -translate-x-1/2 font-mono text-[10px] text-ink-faint"
+              style={{ left: `${(tick / scaleMax) * 100}%` }}
+            >
+              {tick}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <div className="mt-6 hidden overflow-x-auto md:block">
+        <table className="w-full border-collapse text-left">
           <thead>
             <tr className="border-b border-rule">
               <th scope="col" className="ff-meta pb-3 pr-4 font-normal">

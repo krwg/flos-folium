@@ -70,10 +70,10 @@ export function WaterCalculator({
             value={potSize}
             onChange={(event) => setPotSize(event.target.value as PotSizeKey)}
           >
-            <option value="8">8 cm</option>
-            <option value="10">10 cm</option>
-            <option value="14">14 cm</option>
-            <option value="18">18 cm</option>
+            <option value="8">{t('care.potCm').replace('{size}', '8')}</option>
+            <option value="10">{t('care.potCm').replace('{size}', '10')}</option>
+            <option value="14">{t('care.potCm').replace('{size}', '14')}</option>
+            <option value="18">{t('care.potCm').replace('{size}', '18')}</option>
           </select>
         </label>
       </div>

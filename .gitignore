@@ -37,3 +37,7 @@ update-galleries.mjs
 *.canvas.tsx
 agent-tools/
 .agent/
+
+# Keep source photos out if regenerated locally
+*.psd
+*.orig.jpg

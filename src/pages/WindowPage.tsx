@@ -9,8 +9,11 @@ import { formatArchiveDate } from '../lib/format'
 import { useI18n } from '../lib/i18n'
 
 export function WindowPage() {
-  const { t, localize } = useI18n()
-  useDocumentTitle(`${t('window.title')} · Flos & Folium`)
+  const { t, localize, locale } = useI18n()
+  useDocumentTitle(`${t('window.title')} · Flos & Folium`, {
+    description: t('window.lead'),
+    path: '#/window',
+  })
 
   const specimens = getWindowSpecimens()
   const [selectedId, setSelectedId] = useState<string | null>(
@@ -30,14 +33,14 @@ export function WindowPage() {
             />
             <MetaLabel
               label={t('window.observed')}
-              value={formatArchiveDate(windowMeta.observedAt)}
+              value={formatArchiveDate(windowMeta.observedAt, locale)}
             />
           </>
         }
       />
 
-      <Container className="border-b border-rule py-8">
-        <div className="grid gap-6 md:grid-cols-3">
+      <Container className="border-b border-rule py-6 sm:py-8">
+        <div className="grid gap-5 sm:grid-cols-2 md:grid-cols-3 md:gap-6">
           <MetaLabel
             label={t('window.light')}
             value={localize(windowMeta.light)}

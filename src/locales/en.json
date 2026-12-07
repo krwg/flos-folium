@@ -1,7 +1,8 @@
 {
   "meta": {
     "siteTitle": "Flos & Folium: A Personal Botanical Archive",
-    "siteDescription": "A personal archive of living plants, botanical observations and quiet growth."
+    "siteDescription": "A personal archive of living plants, botanical observations and quiet growth.",
+    "skipToContent": "Skip to content"
   },
   "nav": {
     "home": "Home",
@@ -190,6 +191,7 @@
     "seasonShoulder": "Spring or autumn",
     "seasonWinter": "Cool rest",
     "potSize": "Pot diameter",
+    "potCm": "{size} cm",
     "daysBetween": "days between thorough waterings",
     "waterDisclaimer": "Estimate only. Light, substrate, humidity and pot material change drying time."
   },

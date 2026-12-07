@@ -53,6 +53,12 @@ function resolveInitialLocale(): Locale {
   if (typeof window === 'undefined') return 'en'
   const stored = window.localStorage.getItem(STORAGE_KEY)
   if (stored === 'en' || stored === 'ru') return stored
+  const languages = window.navigator.languages?.length
+    ? window.navigator.languages
+    : [window.navigator.language]
+  if (languages.some((value) => value.toLowerCase().startsWith('ru'))) {
+    return 'ru'
+  }
   return 'en'
 }
 

@@ -9,8 +9,11 @@ import { formatArchiveDate } from '../lib/format'
 import { useI18n } from '../lib/i18n'
 
 export function JournalPage() {
-  const { t, localize } = useI18n()
-  useDocumentTitle(`${t('journal.title')} · Flos & Folium`)
+  const { t, localize, locale } = useI18n()
+  useDocumentTitle(`${t('journal.title')} · Flos & Folium`, {
+    description: t('journal.lead'),
+    path: '#/journal',
+  })
 
   const entries = getJournalEntries()
   const [featured, ...rest] = entries
@@ -44,7 +47,7 @@ export function JournalPage() {
                   )}
                   <div>
                     <p className="ff-meta">
-                      {formatArchiveDate(featured.date)}
+                      {formatArchiveDate(featured.date, locale)}
                     </p>
                     <h2 className="ff-display mt-3 text-[clamp(2rem,4vw,3.25rem)] text-ink">
                       {localize(featured.title)}
@@ -81,7 +84,7 @@ export function JournalPage() {
                     className="grid gap-6 border-b border-rule py-8 no-underline transition-colors hover:bg-surface/40 md:grid-cols-[8rem_minmax(0,1fr)_minmax(0,14rem)] md:items-start"
                   >
                     <p className="ff-meta">
-                      {formatArchiveDate(entry.date)}
+                      {formatArchiveDate(entry.date, locale)}
                     </p>
                     <div>
                       <h3 className="ff-display text-2xl text-ink md:text-3xl">

@@ -53,6 +53,7 @@ export function FeaturedSpecimens() {
                 alt={`${primary.scientificName}, ${localize(primary.commonName)}`}
                 className="aspect-[4/5] w-full object-cover transition-transform duration-700 group-hover:scale-[1.02] md:aspect-[5/4]"
                 loading="lazy"
+                decoding="async"
               />
             </div>
             <div className="mt-4 space-y-2">
@@ -86,6 +87,7 @@ export function FeaturedSpecimens() {
                     alt={`${specimen.scientificName}, ${localize(specimen.commonName)}`}
                     className="aspect-[4/5] w-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"
                     loading="lazy"
+                    decoding="async"
                   />
                 </div>
                 <div className="space-y-2">

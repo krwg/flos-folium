@@ -21,6 +21,8 @@ import { formatArchiveDate } from '../lib/format'
 import { useI18n, type TranslationKey } from '../lib/i18n'
 import type { ObservationType } from '../types'
 
+
+
 function rangeLabel(
   range: { min: number; max: number } | undefined,
   unit: string,
@@ -32,7 +34,7 @@ function rangeLabel(
 
 export function SpecimenPage() {
   const { slug = '' } = useParams()
-  const { t, localize } = useI18n()
+  const { t, localize, locale } = useI18n()
   const specimen = getSpecimenBySlug(slug)
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
 
@@ -40,6 +42,13 @@ export function SpecimenPage() {
     specimen
       ? `${specimen.accessionNumber} · ${specimen.scientificName}`
       : 'Flos & Folium',
+    {
+      description: specimen ? localize(specimen.description) : undefined,
+      path: specimen ? `#/collection/${specimen.slug}` : '#/collection',
+      image: specimen
+        ? `https://krwg.github.io/flos-folium/assets/${specimen.images.cover}`
+        : undefined,
+    },
   )
 
   const gallery = useMemo(() => {
@@ -70,7 +79,7 @@ export function SpecimenPage() {
     {
       label: t('specimen.acquired'),
       value: specimen.acquiredAt
-        ? formatArchiveDate(specimen.acquiredAt)
+        ? formatArchiveDate(specimen.acquiredAt, locale)
         : t('common.notDocumented'),
     },
     {
@@ -87,7 +96,7 @@ export function SpecimenPage() {
     {
       label: t('specimen.lastObservation'),
       value: lastObservation
-        ? formatArchiveDate(lastObservation.date)
+        ? formatArchiveDate(lastObservation.date, locale)
         : t('common.notDocumented'),
     },
   ]
@@ -251,7 +260,7 @@ export function SpecimenPage() {
               {specimen.acquiredAt ? (
                 <MetaLabel
                   label={t('specimen.acquired')}
-                  value={formatArchiveDate(specimen.acquiredAt)}
+                  value={formatArchiveDate(specimen.acquiredAt, locale)}
                 />
               ) : null}
             </div>
@@ -263,6 +272,10 @@ export function SpecimenPage() {
                 src={assetPath(specimen.images.cover)}
                 alt={`${specimen.scientificName}, ${localize(specimen.commonName)}`}
                 className="aspect-[4/5] w-full object-cover md:aspect-[5/4]"
+                width={1200}
+                height={1500}
+                decoding="async"
+                fetchPriority="high"
               />
             </div>
           </figure>
@@ -280,13 +293,13 @@ export function SpecimenPage() {
         <p className="mt-3 max-w-2xl text-ink-muted">
           {t('specimen.referenceNote')}
         </p>
-        <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-8 grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
           {gallery.map((src, index) => (
             <button
               key={src}
               type="button"
               className={`overflow-hidden border border-rule bg-surface text-left ${
-                index === 0 ? 'sm:col-span-2 sm:row-span-2' : ''
+                index === 0 ? 'col-span-2 row-span-2' : ''
               }`}
               onClick={() => setLightboxIndex(index)}
               aria-label={`${t('specimen.openImage')} ${index + 1}`}
@@ -295,9 +308,10 @@ export function SpecimenPage() {
                 src={src}
                 alt=""
                 className={`w-full object-cover transition-transform duration-700 hover:scale-[1.02] ${
-                  index === 0 ? 'aspect-[4/5] sm:aspect-auto sm:h-full' : 'aspect-[4/5]'
+                  index === 0 ? 'aspect-[4/5] h-full' : 'aspect-[4/5]'
                 }`}
                 loading="lazy"
+                decoding="async"
               />
             </button>
           ))}
@@ -483,7 +497,7 @@ export function SpecimenPage() {
                   className="grid gap-4 border-t border-rule py-8 md:grid-cols-[10rem_minmax(0,1fr)]"
                 >
                   <p className="ff-meta">
-                    {formatArchiveDate(observation.date)}
+                    {formatArchiveDate(observation.date, locale)}
                   </p>
                   <div>
                     <p className="ff-meta text-ink-muted">
@@ -491,7 +505,7 @@ export function SpecimenPage() {
                         `observations.${observation.type as ObservationType}` as TranslationKey,
                       )}
                     </p>
-                    <h3 className="ff-display mt-2 text-2xl text-ink">
+                    <h3 className="ff-display mt-2 text-xl text-ink sm:text-2xl">
                       {localize(observation.title)}
                     </h3>
                     <p className="mt-3 max-w-2xl text-ink-muted">
