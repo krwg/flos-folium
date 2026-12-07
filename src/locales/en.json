@@ -9,6 +9,7 @@
     "collection": "Collection",
     "journal": "Journal",
     "window": "The Window",
+    "compare": "Compare",
     "about": "About",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
@@ -66,7 +67,21 @@
     "statementTitle": "A study of living forms",
     "statementBody": "Every plant has its own rhythm, its own form and its own history. Flos & Folium: this is an ongoing attempt to observe, document and preserve these small stories.",
     "emptyFeatured": "No specimens are catalogued yet.",
-    "emptyJournal": "No observations have been recorded yet."
+    "emptyJournal": "No observations have been recorded yet.",
+    "seasonEyebrow": "Season on the sill",
+    "atlasTitle": "Family atlas",
+    "atlasLead": "How the current inventory splits across botanical families.",
+    "arrivalsTitle": "Arrival ledger",
+    "arrivalsLead": "Specimens entering the archive, newest first."
+  },
+  "compare": {
+    "title": "Compare",
+    "lead": "Place two specimens side by side: size, care profile and origin.",
+    "specimenA": "Specimen A",
+    "specimenB": "Specimen B",
+    "swap": "Swap",
+    "hint": "Choose any two records from the collection to compare traits without leaving the page.",
+    "empty": "Select two specimens to begin."
   },
   "footer": {
     "tagline": "A small collection. A living archive.",

@@ -11,6 +11,7 @@ const links = [
   { to: '/collection', key: 'nav.collection' as const },
   { to: '/journal', key: 'nav.journal' as const },
   { to: '/window', key: 'nav.window' as const },
+  { to: '/compare', key: 'nav.compare' as const },
   { to: '/about', key: 'nav.about' as const },
 ]
 
@@ -48,7 +49,7 @@ export function SiteHeader() {
       <Container className="flex items-center justify-between gap-6">
         <Wordmark size="sm" />
 
-        <nav className="hidden items-center gap-8 lg:flex" aria-label={t('nav.primary')}>
+        <nav className="hidden items-center gap-5 xl:gap-8 lg:flex" aria-label={t('nav.primary')}>
           {links.map((link) => (
             <NavLink key={link.to} to={link.to} end={link.end} className={linkClass}>
               {({ isActive }) => (

@@ -9,6 +9,7 @@ const links = [
   { to: '/collection', key: 'nav.collection' as const },
   { to: '/journal', key: 'nav.journal' as const },
   { to: '/window', key: 'nav.window' as const },
+  { to: '/compare', key: 'nav.compare' as const },
   { to: '/about', key: 'nav.about' as const },
 ]
 

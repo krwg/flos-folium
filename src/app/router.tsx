@@ -2,6 +2,7 @@ import { HashRouter, Route, Routes } from 'react-router-dom'
 import { PageShell } from '../components/layout/PageShell'
 import { AboutPage } from '../pages/AboutPage'
 import { CollectionPage } from '../pages/CollectionPage'
+import { ComparePage } from '../pages/ComparePage'
 import { HomePage } from '../pages/HomePage'
 import { JournalEntryPage } from '../pages/JournalEntryPage'
 import { JournalPage } from '../pages/JournalPage'
@@ -20,6 +21,7 @@ export function AppRouter() {
           <Route path="/journal" element={<JournalPage />} />
           <Route path="/journal/:slug" element={<JournalEntryPage />} />
           <Route path="/window" element={<WindowPage />} />
+          <Route path="/compare" element={<ComparePage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
